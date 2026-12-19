@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Perfil de usuario del ecosistema escolar (administrador, docente o estudiante)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "role": { "type": "string", "enum": ["admin", "teacher", "student"] },
+        "identification_number": { "type": "string", "maxLength": 50 },
+        "avatar": { "type": "string", "maxLength": 500 },
+        "grade_level": { "type": "string", "maxLength": 50 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "created_at": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "name", "email", "role", "status"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Asignatura académica oficial",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "code": { "type": "string", "maxLength": 50 },
+        "color": { "type": "string", "maxLength": 50 },
+        "teacherName": { "type": "string", "maxLength": 100 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "grade_level": { "type": "string", "maxLength": 50 },
+        "description": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "name", "code", "teacherName"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Actividad o tarea académica creada por un docente",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "subject_id": { "type": "string", "maxLength": 128 },
+        "teacher_id": { "type": "string", "maxLength": 128 },
+        "teacher_name": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "grade_level": { "type": "string", "maxLength": 50 },
+        "due_date": { "type": "string", "maxLength": 50 },
+        "max_score": { "type": "number" },
+        "created_at": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "subject_id", "teacher_id", "title", "due_date", "max_score"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Entrega de actividad realizada por un estudiante",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "activity_id": { "type": "string", "maxLength": 128 },
+        "student_id": { "type": "string", "maxLength": 128 },
+        "student_name": { "type": "string", "maxLength": 100 },
+        "student_email": { "type": "string", "maxLength": 150 },
+        "status": { "type": "string", "enum": ["pending", "submitted", "late", "graded"] },
+        "submitted_at": { "type": "string", "maxLength": 50 },
+        "text_content": { "type": "string", "maxLength": 5000 },
+        "file_name": { "type": "string", "maxLength": 255 }
+      },
+      "required": ["id", "activity_id", "student_id", "status", "submitted_at"]
+    },
+    "Grade": {
+      "title": "Grade",
+      "description": "Calificación y retroalimentación asignada por el docente a una entrega",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "submission_id": { "type": "string", "maxLength": 128 },
+        "score": { "type": "number" },
+        "max_score": { "type": "number" },
+        "feedback": { "type": "string", "maxLength": 2000 },
+        "graded_at": { "type": "string", "maxLength": 50 },
+        "teacher_name": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["id", "submission_id", "score", "max_score", "teacher_name"]
+    },
+    "ForumQuestion": {
+      "title": "ForumQuestion",
+      "description": "Consulta o hilo de discusión académica en el foro escolar",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "text": { "type": "string", "maxLength": 5000 },
+        "author_id": { "type": "string", "maxLength": 128 },
+        "author_name": { "type": "string", "maxLength": 100 },
+        "author_role": { "type": "string", "enum": ["admin", "teacher", "student"] },
+        "created_at": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "title", "text", "author_id", "author_name", "author_role"]
+    },
+    "Meeting": {
+      "title": "Meeting",
+      "description": "Sesión sincrónica o clase virtual en Google Meet",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "subject_id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "date": { "type": "string", "maxLength": 50 },
+        "duration_mins": { "type": "number" },
+        "link": { "type": "string", "maxLength": 500 },
+        "teacher_name": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["id", "title", "date", "link", "teacher_name"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Colección de perfiles de usuario y roles de acceso"
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Colección de asignaturas curriculares oficiales"
+    },
+    "/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/Activity" },
+      "description": "Colección de tareas y evaluaciones publicadas"
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Colección de entregas de actividades por los estudiantes"
+    },
+    "/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/Grade" },
+      "description": "Colección de calificaciones emitidas por los docentes"
+    },
+    "/forum_questions/{questionId}": {
+      "schema": { "$ref": "#/entities/ForumQuestion" },
+      "description": "Consultas académicas y preguntas en el foro"
+    },
+    "/meetings/{meetingId}": {
+      "schema": { "$ref": "#/entities/Meeting" },
+      "description": "Sesiones virtuales de clase sincrónica"
+    }
+  }
+}

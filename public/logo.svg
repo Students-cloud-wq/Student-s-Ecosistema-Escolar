@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1024" height="1024">
+  <rect width="1000" height="1000" fill="#ffffff" />
+  
+  <g id="students-logo">
+    <!-- 1. GRADUATION CAP -->
+    <!-- Mortarboard Diamond Top -->
+    <polygon points="500,210 760,325 500,450 240,325" fill="#0f2347" />
+    
+    <!-- Cap Neck / Crown Base -->
+    <path d="M 355,385 L 355,462 C 355,462 420,490 500,490 C 580,490 645,462 645,462 L 645,385 Z" fill="#0f2347" />
+
+    <!-- Cap Tassel Cord & Brush -->
+    <path d="M 722,345 L 726,448" stroke="#0f2347" stroke-width="12" stroke-linecap="round" />
+    <circle cx="726" cy="450" r="8" fill="#0f2347" />
+    <path d="M 718,458 L 734,458 L 741,508 C 741,514 711,514 711,508 Z" fill="#0f2347" />
+
+    <!-- 2. OPEN BOOK INNER PAGES -->
+    <!-- Left Navy Page -->
+    <path d="M 476,460 C 370,492 245,482 205,462 L 205,712 C 245,732 370,744 476,832 Z" fill="#0f2347" />
+
+    <!-- Right Royal Blue Page -->
+    <path d="M 524,460 C 630,492 755,482 795,462 L 795,712 C 755,732 630,744 524,832 Z" fill="#4a7ee5" />
+
+    <!-- 3. OUTER BOOK COVER FRAME & BASE -->
+    <!-- Left Outer Wing & Base Spine -->
+    <path d="M 136,522 L 172,522 L 172,744 C 252,772 388,788 476,856 L 476,892 C 352,824 216,800 136,772 Z" fill="#0f2347" />
+
+    <!-- Right Outer Wing & Base Spine -->
+    <path d="M 864,522 L 828,522 L 828,744 C 748,772 612,788 524,856 L 524,892 C 648,824 784,800 864,772 Z" fill="#0f2347" />
+  </g>
+</svg>

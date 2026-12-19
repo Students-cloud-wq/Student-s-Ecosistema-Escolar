@@ -1,0 +1,6 @@
+{
+  "name": "Student's - Ecosistema Escolar",
+  "description": "Plataforma educativa con módulos de áreas y asignaturas curriculares, actividades pedagógicas anidadas, registro de materias para docentes/admins, muro institucional, calificaciones, biblioteca y foros.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
